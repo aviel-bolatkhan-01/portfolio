@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviel Bolatkhan | User Acquisition at Dostar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7f6;
+    --surface: #ffffff;
+    --surface-2: #eef1ef;
+    --text: #141816;
+    --muted: #5b625e;
+    --line: #dfe4e1;
+    --accent: #0e8a5f;
+    --accent-soft: #e3f3ec;
+    --on-accent: #ffffff;
+    --shadow: 0 1px 2px rgb(14 60 40 / .05), 0 12px 32px rgb(14 60 40 / .06);
+    --radius: 14px;
+    --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1211;
+      --surface: #161a18;
+      --surface-2: #1c211f;
+      --text: #e9eeeb;
+      --muted: #9aa49f;
+      --line: #262c29;
+      --accent: #3ccf95;
+      --accent-soft: #15291f;
+      --on-accent: #0b1f16;
+      --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 12px 32px rgb(0 0 0 / .25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+  .brand { font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+  .navlinks { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+  .navlinks a { text-decoration: none; transition: color .2s; }
+  .navlinks a:hover { color: var(--text); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+  .lang button { font: 500 13px var(--font); border: 0; background: transparent; color: var(--muted);
+                 padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+  .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .lang button:active { transform: scale(.97); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding: 72px 0 80px; }
+  .eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--accent); margin: 0 0 18px; }
+  h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 650; max-width: 16ch; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 46ch; margin: 0 0 32px; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--on-accent);
+         text-decoration: none; font-weight: 600; padding: 13px 22px; border-radius: 999px; white-space: nowrap;
+         transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s; box-shadow: var(--shadow); }
+  .cta:hover { transform: translateY(-1px); }
+  .cta:active { transform: translateY(1px); }
+  .portrait { position: relative; justify-self: end; width: 100%; max-width: 380px; }
+  .portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius);
+                  display: block; box-shadow: var(--shadow); filter: saturate(.92); }
+  .portrait .tag { position: absolute; left: -28px; bottom: 28px; background: var(--surface); border: 1px solid var(--line);
+                   border-radius: 12px; padding: 12px 16px; box-shadow: var(--shadow); font-size: 13px; line-height: 1.4; }
+  .portrait .tag b { display: block; font-size: 15px; }
+  .portrait .tag span { color: var(--muted); }
+
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 14px; font-weight: 650; }
+  .sub { color: var(--muted); max-width: 62ch; margin: 0 0 44px; }
+
+  /* context */
+  .context { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .context div { padding: 28px; }
+  .context div + div { border-left: 1px solid var(--line); }
+  .context dt { font: 500 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+  .context dd { margin: 0; font-size: 1.05rem; }
+
+  /* architecture */
+  .lanes { display: grid; gap: 14px; }
+  .lane { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; background: var(--surface);
+          border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .lane h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .lane h3 small { display: block; font: 400 12px var(--mono); color: var(--muted); margin-top: 2px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .node { font-size: 14px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
+  .node.live { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--text); }
+  .node.wip { background: transparent; border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .node.next { background: transparent; color: var(--muted); }
+  .arrow { color: var(--muted); font-size: 13px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 13px; color: var(--muted); }
+  .legend .node { font-size: 12px; padding: 3px 10px; }
+  .decisions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .decision { padding: 22px 24px; border-radius: var(--radius); background: var(--surface-2); }
+  .decision b { display: block; margin-bottom: 6px; }
+  .decision p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ads */
+  .ads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .ads figure { margin: 0; }
+  .ads video { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: var(--radius); background: #000; }
+  .ads b { display: block; margin-top: 14px; font-size: 15px; }
+  .ads span { color: var(--muted); font-size: 14px; }
+
+  /* stack */
+  .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stackgroup { border-radius: var(--radius); padding: 26px; border: 1px solid var(--line); background: var(--surface); }
+  .stackgroup:first-child { background: linear-gradient(160deg, var(--accent-soft), var(--surface) 70%); }
+  .stackgroup h3 { margin: 0 0 16px; font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .area { grid-column: span 2; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .area.wide { grid-column: span 3; }
+  .area header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .area h3 { margin: 0; font-size: 16px; }
+  .area .avg { font: 500 13px var(--mono); color: var(--muted); white-space: nowrap; }
+  .skill { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; font-size: 14px; }
+  .pips { display: inline-flex; gap: 4px; flex: none; }
+  .pips i { width: 16px; height: 6px; border-radius: 3px; background: var(--line); }
+  .pips i.on { background: var(--accent); }
+  .scale { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 22px; font-size: 13px; color: var(--muted); }
+  .scale span { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* timeline */
+  .weeks { display: grid; gap: 0; }
+  .week { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 28px 0; }
+  .week + .week { border-top: 1px solid var(--line); }
+  .week time { font: 500 13px var(--mono); color: var(--muted); }
+  .week h3 { margin: 4px 0 0; font-size: 1.2rem; letter-spacing: -.01em; }
+  .week ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+  .week li { position: relative; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .week li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--accent); }
+
+  /* next */
+  .upnext { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .nextlist { display: grid; gap: 10px; counter-reset: n; }
+  .nextlist div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 15px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* reveal */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+  }
+
+  /* mobile */
+  @media (max-width: 860px) {
+    .navlinks { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 0 56px; }
+    .portrait { justify-self: start; max-width: 300px; }
+    .portrait .tag { left: auto; right: -12px; }
+    section { padding: 64px 0; }
+    .context { grid-template-columns: 1fr; }
+    .context div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .lane { grid-template-columns: 1fr; gap: 12px; }
+    .decisions, .stack, .upnext { grid-template-columns: 1fr; }
+    .ads { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+    .skills { grid-template-columns: 1fr; }
+    .area, .area.wide { grid-column: auto; }
+    .week { grid-template-columns: 1fr; gap: 12px; }
+    .week ul { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Aviel Bolatkhan</a>
+    <div class="navlinks">
+      <a href="#tracking" data-t="navTracking"></a>
+      <a href="#ads" data-t="navAds"></a>
+      <a href="#stack" data-t="navStack"></a>
+      <a href="#skills" data-t="navSkills"></a>
+      <a href="#weeks" data-t="navWeeks"></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <header class="hero">
+      <div class="reveal">
+        <p class="eyebrow" data-t="eyebrow"></p>
+        <h1 data-t="heroTitle"></h1>
+        <p class="lead" data-t="heroLead"></p>
+        <a class="cta" href="#ads" data-t="heroCta"></a>
+      </div>
+      <div class="portrait reveal">
+        <img src="assets/portrait.jpg" alt="Aviel Bolatkhan" width="380" height="475">
+        <div class="tag"><b data-t="tagRole"></b><span data-t="tagSince"></span></div>
+      </div>
+    </header>
+  </div>
+
+  <section>
+    <div class="wrap reveal">
+      <h2 data-t="ctxTitle"></h2>
+      <p class="sub" data-t="ctxSub"></p>
+      <dl class="context" id="context"></dl>
+    </div>
+  </section>
+
+  <section id="tracking">
+    <div class="wrap reveal">
+      <h2 data-t="trTitle"></h2>
+      <p class="sub" data-t="trSub"></p>
+      <div class="lanes" id="lanes"></div>
+      <div class="legend">
+        <span><span class="node live" data-t="lgLive"></span></span>
+        <span><span class="node wip" data-t="lgWip"></span></span>
+        <span><span class="node next" data-t="lgNext"></span></span>
+      </div>
+      <div class="decisions" id="decisions"></div>
+    </div>
+  </section>
+
+  <section id="ads">
+    <div class="wrap reveal">
+      <h2 data-t="adTitle"></h2>
+      <p class="sub" data-t="adSub"></p>
+      <div class="ads" id="adgrid"></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap reveal">
+      <h2 data-t="stTitle"></h2>
+      <p class="sub" data-t="stSub"></p>
+      <div class="stack" id="stackgrid"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap reveal">
+      <p class="eyebrow" data-t="skEyebrow"></p>
+      <h2 data-t="skTitle"></h2>
+      <p class="sub" data-t="skSub"></p>
+      <div class="skills" id="skillgrid"></div>
+      <div class="scale" id="scale"></div>
+    </div>
+  </section>
+
+  <section id="weeks">
+    <div class="wrap reveal">
+      <h2 data-t="wkTitle"></h2>
+      <p class="sub" data-t="wkSub"></p>
+      <div class="weeks" id="weeklist"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap upnext reveal">
+      <div>
+        <h2 data-t="nxTitle"></h2>
+        <p class="sub" data-t="nxSub"></p>
+      </div>
+      <div class="nextlist" id="nextlist"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="ftUpdated"></span>
+    <span data-t="ftNote"></span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONTENT. Update this block weekly.
+   Every entry has en + ru. No budgets, numbers or account IDs.
+   ============================================================ */
+const UPDATED = { en: "Updated 23 December 2026", ru: "Обновлено 23 декабря 2026" };
+
+const T = {
+  navTracking: { en: "Tracking", ru: "Трекинг" },
+  navAds: { en: "Ads", ru: "Реклама" },
+  navStack: { en: "Stack", ru: "Стек" },
+  navSkills: { en: "Skills", ru: "Навыки" },
+  navWeeks: { en: "Week by week", ru: "По неделям" },
+  eyebrow: { en: "Case study, Dostar", ru: "Кейс, Dostar" },
+  heroTitle: { en: "Building user acquisition <em>from zero</em>", ru: "Привлечение пользователей <em>с нуля</em>" },
+  heroLead: { en: "Tracking, video ads and my first Meta campaign for a restaurant cashback app, in four weeks.",
+              ru: "Трекинг, видеореклама и моя первая кампания в Meta для кэшбэк-приложения для ресторанов, за четыре недели." },
+  heroCta: { en: "See the ads", ru: "Смотреть рекламу" },
+  tagRole: { en: "Performance / UA", ru: "Performance / UA" },
+  tagSince: { en: "At Dostar, Nov to Dec 2026", ru: "В Dostar, ноябрь и декабрь 2026" },
+
+  ctxTitle: { en: "The project", ru: "Проект" },
+  ctxSub: { en: "An early-stage startup with a live product and no conversion tracking. My job was to build the tracking, then run acquisition on top of it.",
+            ru: "Ранний стартап: продукт уже работал, а трекинга конверсий не было. Моя задача: построить трекинг и запустить привлечение на его основе." },
+
+  trTitle: { en: "One tracking system, three platforms", ru: "Один трекинг на три платформы" },
+  trSub: { en: "Four business events (sign-up, verified receipt, meetup created, referral shared), designed once for every platform, each with an event ID for deduplication.",
+           ru: "Четыре события (регистрация, подтверждённый чек, создание встречи, отправка реферальной ссылки) спроектированы один раз для всех платформ, у каждого есть event ID против дублей." },
+  lgLive: { en: "Live", ru: "Работает" },
+  lgWip: { en: "In progress when I left", ru: "В работе на момент ухода" },
+  lgNext: { en: "Not started", ru: "Не начато" },
+
+  adTitle: { en: "My first campaign, my own ads", ru: "Моя первая кампания с моими роликами" },
+  adSub: { en: "Four ideas, one per goal. Each ran on Meta in two styles, motion design and stock footage. These are the motion versions.", ru: "Четыре идеи, по одной на цель. Каждая шла в Meta в двух стилях: моушн и сток. Здесь моушн-версии." },
+
+  stTitle: { en: "Stack", ru: "Стек" },
+  stSub: { en: "Tools I have set up or worked in hands-on on this project.", ru: "Инструменты, которые я сам настроил или в которых работал на этом проекте." },
+
+  skEyebrow: { en: "Skills", ru: "Навыки" },
+  skTitle: { en: "What I did hands-on", ru: "Что я делал своими руками" },
+  skSub: { en: "Levels cover this project only, and each one is backed by work I shipped here.",
+           ru: "Уровни относятся только к этому проекту, и каждый подтверждён сделанной здесь работой." },
+
+  wkTitle: { en: "Week by week", ru: "По неделям" },
+  wkSub: { en: "What I shipped and learned each week.", ru: "Что сделал и чему научился за каждую неделю." },
+
+  nxTitle: { en: "Where it stood when I left", ru: "Что было готово к моему уходу" },
+  nxSub: { en: "The state of the work at the end of my time there.", ru: "Состояние работы на момент моего ухода." },
+
+  ftUpdated: UPDATED,
+  ftNote: { en: "Shared without internal numbers or account details.", ru: "Без внутренних цифр и данных аккаунтов." },
+};
+
+const CONTEXT = [
+  { k: { en: "Product", ru: "Продукт" }, v: { en: "Cashback app for cafes and restaurants in Kazakhstan, with social features", ru: "Кэшбэк-приложение для кафе и ресторанов Казахстана с социальными функциями" } },
+  { k: { en: "Platforms", ru: "Платформы" }, v: { en: "Web app (PWA), Android, iOS", ru: "Веб-приложение (PWA), Android, iOS" } },
+  { k: { en: "Starting point", ru: "Старт" }, v: { en: "No conversion tracking", ru: "Трекинга конверсий не было" } },
+];
+
+/* status: live | wip | next */
+const LANES = [
+  { name: { en: "Web app", ru: "Веб" }, note: "PWA", flow: [
+    ["dataLayer events", "live"], ["Google Tag Manager", "live"], ["GA4", "live"], ["Meta Pixel", "live"], ["Meta Ads", "live"] ] },
+  { name: { en: "Android", ru: "Android" }, note: "React Native", flow: [
+    ["Firebase SDK", "wip"], ["GA4", "wip"], ["Singular SDK", "wip"], ["Singular", "wip"], ["Meta partner", "wip"], ["Meta Ads", "next"] ] },
+  { name: { en: "iOS", ru: "iOS" }, note: "React Native", flow: [
+    ["Firebase SDK", "wip"], ["GA4", "wip"], ["Singular SDK + SKAN", "wip"], ["Meta Ads", "next"] ] },
+];
+
+const DECISIONS = [
+  { t: { en: "One source of app conversions", ru: "Один источник конверсий из приложений" },
+    d: { en: "Apps report to ad networks only through the MMP (Singular), with no separate Meta or TikTok SDK, so conversions are never counted twice.",
+         ru: "Приложения передают конверсии в рекламу только через MMP (Singular), без отдельных SDK Meta и TikTok, чтобы не было двойного счёта." } },
+  { t: { en: "One goal per ad group", ru: "Одна цель на группу объявлений" },
+    d: { en: "In my first campaign each goal had its own ad group and its own conversion event, so every step was tested on paid traffic.",
+         ru: "В моей первой кампании у каждой цели была своя группа и своё событие конверсии, чтобы проверить каждый шаг на платном трафике." } },
+  { t: { en: "Clean conversions in GA4", ru: "Чистые конверсии в GA4" },
+    d: { en: "Removed key events that were switched on automatically (every session would have counted as a conversion) and temporary rules once real events went live.",
+         ru: "Убрал автоматически включённые ключевые события (каждая сессия считалась бы конверсией) и временные правила после запуска реальных событий." } },
+  { t: { en: "Exact specs for developers", ru: "Точные ТЗ для разработчиков" },
+    d: { en: "Wrote exact event specs for the web and mobile developers, then tested the web events before publishing and the Android events in a test build.",
+         ru: "Написал точное ТЗ по событиям для веб- и мобильных разработчиков и проверил события на вебе до публикации, а события Android в тестовой сборке." } },
+];
+
+const ADS = [
+  { src: "assets/ads/dostar-where-motion.mp4", poster: "assets/ads/dostar-where-motion.jpg", t: { en: "Where should we go?", ru: "Куда пойдём?" }, g: { en: "Goal: sign-up", ru: "Цель: регистрация" } },
+  { src: "assets/ads/dostar-receipt-motion.mp4", poster: "assets/ads/dostar-receipt-motion.jpg", t: { en: "Your receipt is worth money", ru: "Чек не мусор" }, g: { en: "Goal: receipt upload", ru: "Цель: загрузка чека" } },
+  { src: "assets/ads/dostar-two-motion.mp4", poster: "assets/ads/dostar-two-motion.jpg", t: { en: "Better for both of you", ru: "Выгода на двоих" }, g: { en: "Goal: referral", ru: "Цель: приглашение" } },
+  { src: "assets/ads/dostar-meet-motion.mp4", poster: "assets/ads/dostar-meet-motion.jpg", t: { en: "Want something new?", ru: "Тему уже придумали" }, g: { en: "Goal: meetup", ru: "Цель: встреча" } },
+];
+
+const STACK = [
+  { g: { en: "Measurement and attribution", ru: "Измерение и атрибуция" },
+    items: ["Google Tag Manager", "GA4", "GA4 funnels", "Firebase", "Singular (MMP)", "UTM register"] },
+  { g: { en: "Ad platforms", ru: "Рекламные платформы" },
+    items: ["Meta Ads Manager", "Meta Events Manager", "Meta Pixel", "Meta Business", "Google Ads (linked)"] },
+  { g: { en: "Video ads", ru: "Видеореклама" },
+    items: ["OpenMotion", "Higgsfield", "ElevenLabs", "Pexels", "Pixabay Music"] },
+  { g: { en: "Workflow", ru: "Работа" },
+    items: ["Google Sheets", "DNS verification", "ClickUp", "Telegram", "Otter", "Claude"] },
+];
+
+/* level 0-3. Keep in sync with "UA skills tracker.md" */
+const SKILLS = [
+  { a: { en: "Measurement and attribution", ru: "Измерение и атрибуция" }, wide: true, s: [
+    [{ en: "Tracking specs for developers", ru: "ТЗ по трекингу для разработчиков" }, 2],
+    [{ en: "Google Tag Manager", ru: "Google Tag Manager" }, 2],
+    [{ en: "GA4 setup and key events", ru: "GA4: потоки и ключевые события" }, 2],
+    [{ en: "Firebase and GA4 for apps", ru: "Firebase и GA4 для приложений" }, 2],
+    [{ en: "Meta Pixel and domain verification", ru: "Meta Pixel и подтверждение домена" }, 2],
+    [{ en: "Deduplication logic", ru: "Логика дедупликации" }, 2],
+    [{ en: "MMP setup (Singular)", ru: "Настройка MMP (Singular)" }, 1],
+    [{ en: "iOS attribution (SKAN, ATT)", ru: "Атрибуция iOS (SKAN, ATT)" }, 1],
+    [{ en: "MMP partner postbacks", ru: "Постбеки партнёрам в MMP" }, 1],
+    [{ en: "Debugging data gaps", ru: "Поиск расхождений в данных" }, 2],
+  ] },
+  { a: { en: "Team and delivery", ru: "Команда и результат" }, wide: true, s: [
+    [{ en: "Coordinating developers", ru: "Координация разработчиков" }, 2],
+    [{ en: "Presenting progress and blockers", ru: "Отчёт о прогрессе и блокерах" }, 2],
+    [{ en: "Weekly reporting", ru: "Еженедельная отчётность" }, 2],
+  ] },
+  { a: { en: "Campaigns", ru: "Кампании" }, s: [
+    [{ en: "Meta campaign build", ru: "Сборка кампаний Meta" }, 2],
+    [{ en: "Media planning", ru: "Медиапланирование" }, 2],
+    [{ en: "Budget pacing", ru: "Контроль бюджета" }, 1],
+  ] },
+  { a: { en: "Creatives", ru: "Креативы" }, s: [
+    [{ en: "Video ad production", ru: "Производство видеорекламы" }, 2],
+    [{ en: "Creative briefs", ru: "Брифы на креативы" }, 1],
+    [{ en: "Structured creative testing", ru: "Тестирование креативов" }, 1],
+  ] },
+  { a: { en: "Analysis", ru: "Аналитика" }, s: [
+    [{ en: "Funnel metrics", ru: "Метрики воронки" }, 2],
+    [{ en: "Meta and GA4 cross-checks", ru: "Сверка Meta и GA4" }, 2],
+  ] },
+];
+const SCALE = [
+  { en: "0 not yet", ru: "0 ещё нет" },
+  { en: "1 with help or studied", ru: "1 с помощью или изучил" },
+  { en: "2 done myself on a live project", ru: "2 сделал сам на живом проекте" },
+  { en: "3 done repeatedly, can teach it", ru: "3 делаю регулярно, могу научить" },
+];
+
+/* newest first */
+const WEEKS = [
+  { date: "12 - 18 Dec 2026", t: { en: "Running it and checking the data", ru: "Кампания в работе и проверка данных" }, items: [
+    { en: "Ran my first Meta campaign for its full planned week", ru: "Провёл свою первую кампанию в Meta весь запланированный срок" },
+    { en: "Traced why GA4 filed paid visits as direct, then retested after the developers fixed it", ru: "Нашёл, почему GA4 записывал платные визиты как прямые, и перепроверил после исправления разработчиками" },
+    { en: "Compared campaign sign-ups between Meta and GA4", ru: "Сверил регистрации с кампании в Meta и GA4" },
+    { en: "Built an activation funnel in GA4 to see where new users stop", ru: "Собрал воронку активации в GA4, чтобы увидеть, где останавливаются новые пользователи" },
+    { en: "Sent the team two campaign reports", ru: "Отправил команде два отчёта по кампании" },
+  ] },
+  { date: "5 - 11 Dec 2026", t: { en: "First ads, first campaign", ru: "Первые ролики, первая кампания" }, items: [
+    { en: "Made eight video ads: four ideas, each in motion design and stock footage", ru: "Сделал восемь роликов: четыре идеи, каждая в моушне и на стоке" },
+    { en: "Reworked them after feedback from the brand designer and product lead", ru: "Переделал их по правкам бренд-дизайнера и продакта" },
+    { en: "Wrote the media plan with low, base and high scenarios", ru: "Составил медиаплан с тремя сценариями: низкий, базовый и высокий" },
+    { en: "Built a UTM register so every link follows the same naming", ru: "Собрал реестр UTM, чтобы все ссылки назывались по одним правилам" },
+    { en: "Built and launched my first Meta campaign, one ad group per goal", ru: "Собрал и запустил свою первую кампанию в Meta, по группе на каждую цель" },
+    { en: "Added a receipt upload event in GTM and tested it before the ad group used it", ru: "Добавил в GTM событие загрузки чека и проверил его до использования в группе объявлений" },
+  ] },
+  { date: "27 Nov - 4 Dec 2026", t: { en: "Tracking from zero", ru: "Трекинг с нуля" }, items: [
+    { en: "Mapped the product, team and access I needed in the first two days", ru: "За первые два дня разобрался в продукте, команде и нужных доступах" },
+    { en: "Audited the web app and wrote the event plan for all platforms", ru: "Провёл аудит веб-приложения и написал план событий для всех платформ" },
+    { en: "Set up one GA4 property for web, Android and iOS, linked to Firebase", ru: "Настроил один GA4 для веба, Android и iOS и связал с Firebase" },
+    { en: "Built and published the GTM container: GA4 and Meta Pixel, tested before publishing", ru: "Собрал и опубликовал контейнер GTM: GA4 и Meta Pixel, проверено до публикации" },
+    { en: "Created the Meta dataset and app, verified the domain through DNS", ru: "Создал датасет и приложение в Meta, подтвердил домен через DNS" },
+    { en: "Set up Singular and a test device, sent SDK specs to the mobile developer", ru: "Настроил Singular и тестовое устройство, передал ТЗ по SDK мобильному разработчику" },
+    { en: "Caught and removed conversions Google had switched on automatically", ru: "Нашёл и убрал конверсии, которые Google включил автоматически" },
+    { en: "Presented the setup and blockers to the team on a review call", ru: "Представил схему и блокеры команде на созвоне" },
+  ] },
+];
+
+const NEXT = [
+  { en: "Web tracking live and used by my first campaign", ru: "Трекинг на вебе работает и использован в моей первой кампании" },
+  { en: "Android tracking tested in a pre-release build", ru: "Трекинг Android проверен в тестовой сборке" },
+  { en: "My first Meta campaign finished and reported to the team", ru: "Моя первая кампания в Meta завершена, отчёт у команды" },
+  { en: "Eight finished video ads in the brand style", ru: "Восемь готовых роликов в стиле бренда" },
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* play ads only while visible; reduced motion keeps the poster and controls */
+const adIo = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.4 });
+function watchAds() {
+  adIo.disconnect();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("#adgrid video").forEach((v) => adIo.observe(v));
+}
+
+function render(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = T[el.dataset.t][lang]; });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+
+  $("#context").innerHTML = CONTEXT.map((c) => `<div><dt>${esc(c.k[lang])}</dt><dd>${esc(c.v[lang])}</dd></div>`).join("");
+
+  $("#lanes").innerHTML = LANES.map((l) => `
+    <div class="lane"><h3>${esc(l.name[lang])}<small>${esc(l.note)}</small></h3>
+      <div class="flow">${l.flow.map(([n, s], i) => (i ? '<span class="arrow" aria-hidden="true">&rarr;</span>' : "") + `<span class="node ${s}">${esc(n)}</span>`).join("")}</div>
+    </div>`).join("");
+
+  $("#decisions").innerHTML = DECISIONS.map((d) => `<div class="decision"><b>${esc(d.t[lang])}</b><p>${esc(d.d[lang])}</p></div>`).join("");
+
+  const adgrid = $("#adgrid");
+  adgrid.textContent = "";
+  ADS.forEach((a) => {
+    const fig = document.createElement("figure");
+    const vid = document.createElement("video");
+    vid.src = a.src;
+    vid.poster = a.poster;
+    vid.muted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.controls = true;
+    vid.preload = "none";
+    vid.setAttribute("aria-label", a.t[lang]);
+    const b = document.createElement("b");
+    b.textContent = a.t[lang];
+    const span = document.createElement("span");
+    span.textContent = a.g[lang];
+    fig.append(vid, b, span);
+    adgrid.append(fig);
+  });
+  watchAds();
+
+  $("#stackgrid").innerHTML = STACK.map((g) => `<div class="stackgroup"><h3>${esc(g.g[lang])}</h3><div class="chips">${g.items.map((i) => `<span class="chip">${esc(i)}</span>`).join("")}</div></div>`).join("");
+
+  const pips = (n) => `<span class="pips" role="img" aria-label="${n} / 3">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+  $("#skillgrid").innerHTML = SKILLS.map((a) => {
+    const avg = (a.s.reduce((x, [, n]) => x + n, 0) / a.s.length).toFixed(1);
+    return `<div class="area${a.wide ? " wide" : ""}"><header><h3>${esc(a.a[lang])}</h3><span class="avg">${avg} / 3</span></header>
+      ${a.s.map(([n, l]) => `<div class="skill"><span>${esc(n[lang])}</span>${pips(l)}</div>`).join("")}</div>`;
+  }).join("");
+  $("#scale").innerHTML = SCALE.map((s, i) => `<span>${pips(i)}${esc(s[lang])}</span>`).join("");
+
+  $("#weeklist").innerHTML = WEEKS.map((w) => `<div class="week"><div><time>${esc(w.date)}</time><h3>${esc(w.t[lang])}</h3></div>
+    <ul>${w.items.map((i) => `<li>${esc(i[lang])}</li>`).join("")}</ul></div>`).join("");
+
+  $("#nextlist").innerHTML = NEXT.map((n) => `<div>${esc(n[lang])}</div>`).join("");
+}
+
+const params = new URLSearchParams(location.search);
+let lang = params.get("lang") || localStorage.getItem("lang") || ((navigator.language || "").startsWith("ru") ? "ru" : "en");
+if (!["en", "ru"].includes(lang)) lang = "en";
+render(lang);
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.lang; localStorage.setItem("lang", lang); render(lang);
+}));
+
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
